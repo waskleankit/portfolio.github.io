@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankit Waskle - Python Developer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #2c3e50;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .navbar {
+            background-color: var(--primary-color);
+            padding: 15px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.85) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: 120px 0 100px;
+            text-align: center;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 25px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            position: relative;
+            margin-bottom: 40px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-color);
+            margin: 15px auto 0;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            height: 10px;
+            border-radius: 5px;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 50px;
+        }
+
+        .timeline:before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--secondary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 40px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -50px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            border: 4px solid white;
+        }
+
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0 20px;
+        }
+
+        .social-links {
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            margin-right: 15px;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+
+        .btn-primary {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .btn-download {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+        }
+
+        .btn-download:hover {
+            background-color: #c0392b;
+            border-color: #c0392b;
+        }
+
+        .skill-badge {
+            margin: 5px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 500;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            color: var(--dark-color);
+        }
+
+        .skill-category {
+            margin-bottom: 30px;
+        }
+
+        .floating-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-5px) rotate(10deg);
+            color: white;
+            background: var(--primary-color);
+        }
+
+        .bg-light-custom {
+            background-color: #f8f9fa !important;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .timeline {
+                padding-left: 30px;
+            }
+
+            .timeline:before {
+                left: 10px;
+            }
+
+            .timeline-item:before {
+                left: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">Ankit Waskle</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#experience">Experience</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#skills">Skills</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#projects">Projects</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#education">Education</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#contact">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <img src="https://ui-avatars.com/api/?name=Ankit+Waskle&size=200&background=3498db&color=fff&bold=true" alt="Ankit Waskle" class="profile-img">
+        <h1 class="hero-title">Ankit Waskle</h1>
+        <p class="hero-subtitle">Python Developer with 3+ Years of Experience</p>
+        <a href="#contact" class="btn btn-light btn-lg mt-3">Get In Touch</a>
+    </div>
+</section>
+
+<!-- About Section -->
+<section id="about" class="section">
+    <div class="container">
+        <h2 class="section-title">Professional Summary</h2>
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <p class="lead text-center">Enthusiastic and dedicated Python professional with Bachelor of Computer Applications currently having 3 years of experience in IT industry in software development.</p>
+
+                <div class="row mt-5">
+                    <div class="col-md-6">
+                        <p>Over 3 years of experience in software development, including analysis, design, development, management, and implementation of stand-alone and client-server enterprise applications using Python.</p>
+                        <p>Proficient in AWS templates for deploying applications and cloud migration. Experienced in software development life cycle (SDLC), database design, agile methodologies, coding, and testing.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p>Skilled in using internal tools in Pycharm, and Intellij for debugging. Experienced in version control systems like Git, GitHub to keep the versions and configurations of the code organized.</p>
+                        <p>Looking to enhance company goals with my skills and experience in the IT Industry while furthering my abilities by learning new skills.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience" class="section bg-light-custom">
+    <div class="container">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="timeline">
+            <!-- Experience 1 -->
+            <div class="timeline-item">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>Software Engineer</h4>
+                        <h5>Indira Securities</h5>
+                        <p class="text-muted">May 2025 - Present · 5 mos</p>
+                        <p>Indore, Madhya Pradesh, India · On-site</p>
+                    </div>
+                    <div class="col-md-8">
+                        <p>Working with Docker, Redis, and Microsoft Azure technologies.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience 2 -->
+            <div class="timeline-item">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>Python Developer</h4>
+                        <h5>Algoptions</h5>
+                        <p class="text-muted">May 2022 - Apr 2025 · 3 yrs</p>
+                        <p>Indore, Madhya Pradesh, India</p>
+                    </div>
+                    <div class="col-md-8">
+                        <p>Algoptions is an algotrading website. Worked with a team of technical experts to transform trading ideas into fully automated strategies.</p>
+                        <ul>
+                            <li>Managed algoptions.com Django website</li>
+                            <li>Integrated legacy features into software</li>
+                            <li>Created code for new trading strategies</li>
+                            <li>Updated software as per stakeholder requirements</li>
+                            <li>Trained new employees</li>
+                            <li>Experience in Database and software upgradations</li>
+                            <li>Experienced in cloud database management</li>
+                        </ul>
+                        <p>Technologies: Amazon S3, RDS, AWS, Selenium, JavaScript, JSON, CSS, Databases, Git, Google Analytics, PostgreSQL, Tkinter, Postman, Jira, C++, C, Java, HTML, SQL, Linux, MySQL, Python, Flask, Django, REST Framework, Wagtail CMS, jQuery, AJAX, Beautiful Soup</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experience 3 -->
+            <div class="timeline-item">
+                <div class="row">
+                    <div class="col-md-4">
+                        <h4>Python Developer</h4>
+                        <h5>VKAPS IT Solutions Pvt. Ltd.</h5>
+                        <p class="text-muted">Nov 2021 - Apr 2022 · 6 mos</p>
+                        <p>Indore, Madhya Pradesh, India</p>
+                    </div>
+                    <div class="col-md-8">
+                        <p>Worked on web application development using JavaScript frameworks and various technologies.</p>
+                        <p>Skills: Web Application Development, JavaScript Frameworks, Django, Flask, and other Python technologies</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills" class="section">
+    <div class="container">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="skill-category">
+                    <h4>Python & Frameworks</h4>
+                    <span class="badge skill-badge">Django</span>
+                    <span class="badge skill-badge">Flask</span>
+                    <span class="badge skill-badge">REST Framework</span>
+                    <span class="badge skill-badge">Tkinter</span>
+                    <span class="badge skill-badge">Openpyxl</span>
+                    <span class="badge skill-badge">Beautiful Soup</span>
+                    <span class="badge skill-badge">Selenium</span>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Databases</h4>
+                    <span class="badge skill-badge">PostgreSQL</span>
+                    <span class="badge skill-badge">MySQL</span>
+                    <span class="badge skill-badge">SQLite</span>
+                    <span class="badge skill-badge">Amazon RDS</span>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Web Technologies</h4>
+                    <span class="badge skill-badge">HTML5</span>
+                    <span class="badge skill-badge">CSS3</span>
+                    <span class="badge skill-badge">JavaScript</span>
+                    <span class="badge skill-badge">jQuery</span>
+                    <span class="badge skill-badge">AJAX</span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="skill-category">
+                    <h4>Cloud & DevOps</h4>
+                    <span class="badge skill-badge">AWS</span>
+                    <span class="badge skill-badge">Amazon S3</span>
+                    <span class="badge skill-badge">AWS Lambda</span>
+                    <span class="badge skill-badge">Heroku</span>
+                    <span class="badge skill-badge">Docker</span>
+                    <span class="badge skill-badge">Microsoft Azure</span>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Tools & Methods</h4>
+                    <span class="badge skill-badge">Git</span>
+                    <span class="badge skill-badge">GitHub</span>
+                    <span class="badge skill-badge">Postman</span>
+                    <span class="badge skill-badge">JIRA</span>
+                    <span class="badge skill-badge">REST APIs</span>
+                    <span class="badge skill-badge">Agile Methodologies</span>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Other Skills</h4>
+                    <span class="badge skill-badge">OOPs</span>
+                    <span class="badge skill-badge">Data Structures</span>
+                    <span class="badge skill-badge">Algorithms</span>
+                    <span class="badge skill-badge">C/C++</span>
+                    <span class="badge skill-badge">Java</span>
+                    <span class="badge skill-badge">Financial Markets</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="section bg-light-custom">
+    <div class="container">
+        <h2 class="section-title">Projects</h2>
+        <div class="row">
+            <!-- Project 1 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Algoptions Trading Platform</h5>
+                        <p class="card-text">Algorithmic trading platform with Django backend and automated trading strategies.</p>
+                        <p class="text-muted">Technologies: Python, Django, PostgreSQL, Tkinter, AWS</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">E-Commerce Website</h5>
+                        <p class="card-text">Full-featured e-commerce platform with payment integration.</p>
+                        <p class="text-muted">Technologies: Python, Django, HTML/CSS, AJAX, jQuery, Postgres, REST API</p>
+                        <a href="https://waskdeshoppinglyx.herokuapp.com/" target="_blank" class="btn btn-sm btn-outline-primary">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">Blog Creation Platform</h5>
+                        <p class="card-text">Blog platform with Google authentication and PayPal integration.</p>
+                        <p class="text-muted">Technologies: Python, Django/Flask, HTML/CSS, AJAX, jQuery, Postgres, Git</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">School Website</h5>
+                        <p class="card-text">Freelance project for a government school website.</p>
+                        <p class="text-muted">Technologies: HTML, CSS, JavaScript</p>
+                        <a href="https://ztr0bqs7ur2x0lyudfeavq-on.drv.tw/kspdhulkot/kspdhulkot.html" target="_blank" class="btn btn-sm btn-outline-primary">View Project</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">MCP Server & Custom GPT</h5>
+                        <p class="card-text">Created MCP server, custom GPT, FastAPI code for FDs management.</p>
+                        <p class="text-muted">Technologies: Python, FastAPI, GPT API</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="col-md-4 mb-4">
+                <div class="card project-card">
+                    <div class="card-body">
+                        <h5 class="card-title">AMBIKA ACADEMY PUBLIC SCHOOL</h5>
+                        <p class="card-text">Projects on INDIRA created MCP server, custom GPT, FastAPI code for FDs maintenance.</p>
+                        <p class="text-muted">Technologies: Python, FastAPI, GPT API, AWS</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Education Section -->
+<section id="education" class="section">
+    <div class="container">
+        <h2 class="section-title">Education</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Bachelor of Computer Applications</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Govt. Holkar Science College - Indore, India</h6>
+                        <p class="card-text">Courses: Second handbook selling website on Flask</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card mb-4">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Master of Science (Computer Science)</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">Govt. P.G. Khargone - Indore, India</h6>
+                        <p class="card-text">Courses: Blog creation website for users and admin using Django</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="section bg-light-custom">
+    <div class="container">
+        <h2 class="section-title">Contact Me</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="contact-info">
+                                    <i class="fas fa-envelope"></i>
+                                    <div>
+                                        <h5>Email</h5>
+                                        <p>waskle758@gmail.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-info">
+                                    <i class="fas fa-phone"></i>
+                                    <div>
+                                        <h5>Phone</h5>
+                                        <p>8839452512</p>
+                                    </div>
+                                </div>
+                                <div class="contact-info">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <div>
+                                        <h5>Location</h5>
+                                        <p>Star Apartment, Krishi Vihar, Near Tilak Nagar, Indore</p>
+                                    </div>
+                                </div>
+
+                                <div class="social-links mt-4">
+                                    <a href="https://linkedin.com/in/ankitwaskle" target="_blank" title="LinkedIn">
+                                        <i class="fab fa-linkedin-in"></i>
+                                    </a>
+                                    <a href="https://github.com/waskleankit" target="_blank" title="GitHub">
+                                        <i class="fab fa-github"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/ankit.waskle.3" target="_blank" title="Facebook">
+                                        <i class="fab fa-facebook-f"></i>
+                                    </a>
+                                    <a href="https://www.instagram.com/waskleankit/" target="_blank" title="Instagram">
+                                        <i class="fab fa-instagram"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-center justify-content-center">
+                                <div class="text-center">
+                                    <h4>Download My Resume</h4>
+                                    <p>Get a printable version of my resume</p>
+                                    <button id="downloadResume" class="btn btn-primary btn-download mt-3">
+                                        <i class="fas fa-download me-2"></i>Download Word Resume
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="text-center">
+    <div class="container">
+        <div class="social-links mb-4">
+            <a href="https://linkedin.com/in/ankitwaskle" target="_blank">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/waskleankit" target="_blank">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.facebook.com/ankit.waskle.3" target="_blank">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/waskleankit/" target="_blank">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+        <p>&copy; 2023 Ankit Waskle. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Floating Action Button -->
+<a href="#contact" class="floating-btn">
+    <i class="fas fa-paper-plane"></i>
+</a>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Smooth scrolling for navigation links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                window.scrollTo({
+                    top: target.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+
+    // Navbar background change on scroll
+    window.addEventListener('scroll', function() {
+        const navbar = document.querySelector('.navbar');
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(44, 62, 80, 0.95)';
+            navbar.style.padding = '10px 0';
+        } else {
+            navbar.style.background = 'var(--primary-color)';
+            navbar.style.padding = '15px 0';
+        }
+    });
+
+    // Resume download functionality
+    document.getElementById('downloadResume').addEventListener('click', function() {
+        // Create a simple Word document content
+        const resumeContent = `
+            <html xmlns:o="urn:schemas-microsoft-com:office:office"
+                  xmlns:w="urn:schemas-microsoft-com:office:word"
+                  xmlns="http://www.w3.org/TR/REC-html40">
+            <head>
+                <meta charset="utf-8">
+                <title>Ankit Waskle - Resume</title>
+                <style>
+                    body { font-family: Arial, sans-serif; line-height: 1.6; margin: 40px; }
+                    h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+                    h2 { color: #3498db; border-bottom: 1px solid #3498db; padding-bottom: 5px; }
+                    .section { margin-bottom: 20px; }
+                    .contact-info { margin-bottom: 15px; }
+                    .skill-item { margin-bottom: 10px; }
+                    ul { padding-left: 20px; }
+                </style>
+            </head>
+            <body>
+                <h1>Ankit Waskle</h1>
+                <div class="contact-info">
+                    <p>Email: waskle758@gmail.com | Phone: 8839452512</p>
+                    <p>Address: Star Apartment, Krishi Vihar, Near Tilak Nagar, Indore</p>
+                    <p>LinkedIn: linkedin.com/in/ankitwaskle | GitHub: github.com/waskleankit</p>
+                </div>
+
+                <h2>Professional Summary</h2>
+                <p>Enthusiastic and dedicated Python professional with Bachelor of Computer Applications currently having 3 years of experience in IT industry in software development, including analysis, design, development, management, and implementation of stand-alone and client-server enterprise applications using Python.</p>
+                <p>Looking to enhance company goals with my skills and experience in the IT Industry while furthering my abilities by learning new skills.</p>
+
+                <h2>Work Experience</h2>
+                <h3>Software Engineer - Indira Securities</h3>
+                <p>May 2025 - Present · Indore, Madhya Pradesh, India · On-site</p>
+                <p>Working with Docker, Redis, and Microsoft Azure technologies.</p>
+
+                <h3>Python Developer - Algoptions</h3>
+                <p>May 2022 - Apr 2025 · Indore, Madhya Pradesh, India</p>
+                <p>Algoptions is an algotrading website. Worked with a team of technical experts to transform trading ideas into fully automated strategies.</p>
+                <ul>
+                    <li>Managed algoptions.com Django website</li>
+                    <li>Integrated legacy features into software</li>
+                    <li>Created code for new trading strategies</li>
+                    <li>Updated software as per stakeholder requirements</li>
+                    <li>Trained new employees</li>
+                    <li>Experience in Database and software upgradations</li>
+                    <li>Experienced in cloud database management</li>
+                </ul>
+
+                <h3>Python Developer - VKAPS IT Solutions Pvt. Ltd.</h3>
+                <p>Nov 2021 - Apr 2022 · Indore, Madhya Pradesh, India</p>
+                <p>Worked on web application development using JavaScript frameworks and various technologies.</p>
+
+                <h2>Technical Skills</h2>
+                <h3>Python & Frameworks</h3>
+                <p>Django, Flask, REST Framework, Tkinter, Openpyxl, Beautiful Soup, Selenium</p>
+
+                <h3>Databases</h3>
+                <p>PostgreSQL, MySQL, SQLite, Amazon RDS</p>
+
+                <h3>Web Technologies</h3>
+                <p>HTML5, CSS3, JavaScript, jQuery, AJAX</p>
+
+                <h3>Cloud & DevOps</h3>
+                <p>AWS, Amazon S3, AWS Lambda, Heroku, Docker, Microsoft Azure</p>
+
+                <h3>Tools & Methods</h3>
+                <p>Git, GitHub, Postman, JIRA, REST APIs, Agile Methodologies</p>
+
+                <h3>Other Skills</h3>
+                <p>OOPs, Data Structures, Algorithms, C/C++, Java, Financial Markets</p>
+
+                <h2>Projects</h2>
+                <h3>Algoptions Trading Platform</h3>
+                <p>Algorithmic trading platform with Django backend and automated trading strategies.</p>
+
+                <h3>E-Commerce Website</h3>
+                <p>Full-featured e-commerce platform with payment integration.</p>
+                <p>URL: https://waskdeshoppinglyx.herokuapp.com/</p>
+
+                <h3>Blog Creation Platform</h3>
+                <p>Blog platform with Google authentication and PayPal integration.</p>
+
+                <h3>School Website</h3>
+                <p>Freelance project for a government school website.</p>
+                <p>URL: https://ztr0bqs7ur2x0lyudfeavq-on.drv.tw/kspdhulkot/kspdhulkot.html</p>
+
+                <h3>MCP Server & Custom GPT</h3>
+                <p>Created MCP server, custom GPT, FastAPI code for FDs management.</p>
+
+                <h2>Education</h2>
+                <h3>Bachelor of Computer Applications</h3>
+                <p>Govt. Holkar Science College - Indore, India</p>
+                <p>Courses: Second handbook selling website on Flask</p>
+
+                <h3>Master of Science (Computer Science)</h3>
+                <p>Govt. P.G. Khargone - Indore, India</p>
+                <p>Courses: Blog creation website for users and admin using Django</p>
+            </body>
+            </html>
+        `;
+
+        // Convert the HTML content to a Blob
+        const blob = new Blob([resumeContent], { type: 'application/msword' });
+
+        // Create a download link and trigger the download
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'Ankit_Waskle_Resume.doc';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+    });
+</script>
+</body>
+</html>
